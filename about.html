@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Science of Performance — American Anabolics</title>
+  <meta name="description" content="Discover the pharmaceutical standards and scientific mission behind American Anabolics elite performance compounds." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aa: {
+              black: '#0a0a0a',
+              charcoal: '#1d111e',
+              silver: '#9a9a9a',
+              light: '#e8e8e8',
+              pale: '#f4f4f4',
+              white: '#fafafa',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+    
+    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes heroUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-up { animation: heroUp 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+    
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .feat-card { transition: all 0.4s cubic-bezier(0.22,1,0.36,1); outline: 1px solid transparent; }
+    .feat-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.06); outline-color: rgba(29, 17, 30, 0.05); }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-white text-aa-black overflow-x-hidden">
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="w-full bg-white/90 backdrop-blur-xl border-b border-aa-light sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="group">
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xl text-aa-charcoal font-serif tracking-wide italic text-2xl">American</span>
+          <span class="text-[9px] tracking-[0.4em] text-aa-silver uppercase font-bold">ANABOLICS</span>
+        </div>
+      </a>
+      <ul class="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide">
+        <li><a href="index.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Home</a></li>
+        <li><a href="products.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Products</a></li>
+        <li><a href="authenticity.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Verification</a></li>
+        <li><a href="realfake.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Authenticity</a></li>
+        <li><a href="about.html" class="text-aa-charcoal border-b-2 border-aa-charcoal pb-1">About</a></li>
+        <li><a href="contact.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Contact</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-aa-charcoal hover:text-aa-black transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+      class="hidden md:hidden px-6 pb-6 flex flex-col gap-4 text-sm font-semibold border-t border-aa-light bg-white/95">
+      <a href="index.html" class="text-aa-charcoal pt-4">Home</a>
+      <a href="products.html" class="text-aa-gray">Products</a>
+      <a href="authenticity.html" class="text-aa-gray">Verification</a>
+      <a href="realfake.html" class="text-aa-gray">Authenticity</a>
+      <a href="about.html" class="text-aa-charcoal">About</a>
+      <a href="contact.html" class="text-aa-gray">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="pt-32 pb-24 px-6 bg-[#fafafa] border-b border-aa-light text-center relative overflow-hidden">
+     <!-- Background Decor -->
+    <div class="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-black text-aa-pale/60 select-none pointer-events-none opacity-40 -z-0">AA</div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <span class="hero-up text-[11px] font-black tracking-[0.5em] text-aa-silver uppercase mb-6 block" style="animation-delay:0.1s">The Institutional Mission</span>
+      <h1 class="hero-up text-4xl sm:text-6xl md:text-7xl font-black text-aa-charcoal tracking-tighter mb-8 font-serif italic leading-none" style="animation-delay:0.2s">Scientific Excellence.</h1>
+      <p class="hero-up text-aa-gray text-lg md:text-xl font-medium max-w-2xl mx-auto italic leading-relaxed" style="animation-delay:0.3s">
+        American Anabolics was founded on a singular principle: The absolute pursuit of human biological performance through uncompromising pharmaceutical synthesis.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══════════════ SECTION: THE BIO-PERFORMANCE MISSION ══════════════ -->
+  <section class="py-16 md:py-32 px-6 bg-white overflow-hidden border-b border-aa-light">
+     <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-20 items-center">
+        <div class="md:w-1/2 reveal">
+           <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase mb-6 block">Legacy of Synthesis</span>
+           <h2 class="text-4xl md:text-6xl font-black text-aa-charcoal mb-10 tracking-tighter font-serif italic leading-[1.1]">The Future of Human Purity.</h2>
+           <p class="text-aa-gray text-sm font-semibold leading-relaxed mb-8 italic">At American Anabolics, we believe that the human body is not a fixed vessel, but a biological platform capable of extreme optimization. Our research facility was established to bridge the gap between clinical endocrinology and elite performance outcomes.</p>
+           <p class="text-aa-gray text-sm font-semibold leading-relaxed italic">By utilizing advanced peptide sequencing and post-lot HPLC clearance, we ensure that every vial and tablet meets a threshold of 99.8% purity—the absolute ceiling of pharmaceutical grade synthesis.</p>
+        </div>
+        <div class="md:w-1/2 reveal relative" style="transition-delay:0.2s">
+           <div class="bg-white rounded-[3rem] overflow-hidden border border-aa-light shadow-2xl relative">
+              
+              <!-- Terminal Header -->
+              <div class="bg-aa-charcoal px-8 py-4 flex items-center justify-between">
+                 <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-[9px] font-black tracking-[0.3em] text-white uppercase">Compliance_Node // ACTV</span>
+                 </div>
+                 <div class="text-[9px] font-black text-white/30 uppercase tracking-widest">AA-OS_v4.2</div>
+              </div>
+
+              <!-- Dashboard Body -->
+              <div class="p-10 space-y-8 relative">
+                 <!-- Grid Pattern Decor -->
+                 <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#1d111e 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                 <div class="relative z-10 space-y-8">
+                    <!-- Item 1 -->
+                    <div class="flex gap-6 items-start group">
+                       <div class="w-1.5 h-10 bg-aa-pale group-hover:bg-aa-charcoal transition-colors rounded-full"></div>
+                       <div>
+                          <h4 class="text-xs font-black text-aa-charcoal tracking-widest uppercase mb-1">Global ISO Standards</h4>
+                          <p class="text-[10px] text-aa-silver font-bold uppercase italic tracking-tight">International Quality Management Protocols</p>
+                       </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex gap-6 items-start group">
+                       <div class="w-1.5 h-10 bg-aa-pale group-hover:bg-aa-charcoal transition-colors rounded-full"></div>
+                       <div>
+                          <h4 class="text-xs font-black text-aa-charcoal tracking-widest uppercase mb-1">Sterile GMP Synthesis</h4>
+                          <p class="text-[10px] text-aa-silver font-bold uppercase italic tracking-tight">Good Manufacturing Practice Compliance</p>
+                       </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex gap-6 items-start group">
+                       <div class="w-1.5 h-10 bg-aa-pale group-hover:bg-aa-charcoal transition-colors rounded-full"></div>
+                       <div>
+                          <h4 class="text-xs font-black text-aa-charcoal tracking-widest uppercase mb-1">HPLC Purity Clearance</h4>
+                          <p class="text-[10px] text-aa-silver font-bold uppercase italic tracking-tight">99.8% Batch Authentication Verified</p>
+                       </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="flex gap-6 items-start group">
+                       <div class="w-1.5 h-10 bg-aa-pale group-hover:bg-aa-charcoal transition-colors rounded-full"></div>
+                       <div>
+                          <h4 class="text-xs font-black text-aa-charcoal tracking-widest uppercase mb-1">Bio-Data Secrecy</h4>
+                          <p class="text-[10px] text-aa-silver font-bold uppercase italic tracking-tight">End-to-End Encrypted Logical Traceability</p>
+                       </div>
+                    </div>
+                 </div>
+
+                 <!-- Subtle Logo Decor -->
+                 <div class="absolute -right-10 -bottom-10 text-[150px] font-black text-aa-charcoal/[0.03] select-none pointer-events-none font-serif italic">AA</div>
+              </div>
+           </div>
+        </div>
+     </div>
+  </section>
+
+  <!-- ══════════════ SECTION: PERFORMANCE REDEFINED (4 PILLARS) ══════════════ -->
+  <section class="py-16 md:py-32 px-6 bg-white overflow-hidden relative">
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase mb-6 block reveal">The American Standards</span>
+      <h2 class="text-3xl md:text-5xl font-black text-aa-charcoal mb-16 md:mb-24 tracking-tighter italic font-serif reveal">Performance Redefined</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 text-left">
+         <div class="feat-card bg-white rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-12 border border-aa-light reveal">
+            <h3 class="text-xl font-bold text-aa-charcoal mb-4 uppercase tracking-tight italic">Pharmaceutical Integrity</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">Our commitment starts with raw feedstock verification. We reject 15% of all raw materials from global suppliers if they fail our internal purity baseline metrics.</p>
+         </div>
+         <div class="feat-card bg-white rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-12 border border-aa-light reveal" style="transition-delay:0.1s">
+            <h3 class="text-xl font-bold text-aa-charcoal mb-4 uppercase tracking-tight italic">Molecular Optimization</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">We formulate carrier oils and release esters to maximize biological availability while minimizing post-injection inflammation and systemic stress.</p>
+         </div>
+         <div class="feat-card bg-white rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-12 border border-aa-light reveal" style="transition-delay:0.2s">
+            <h3 class="text-xl font-bold text-aa-charcoal mb-4 uppercase tracking-tight italic">Ethical Manufacturing</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">Every product is synthesized in a sterilized environment with atmospheric controls that exceed global GMP requirements for hormonal compounds.</p>
+         </div>
+         <div class="feat-card bg-white rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-12 border border-aa-light reveal" style="transition-delay:0.3s">
+            <h3 class="text-xl font-bold text-aa-charcoal mb-4 uppercase tracking-tight italic">Elite Endorsements</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">Trusted by professional IFBB bodybuilders and elite fighters who demand total precision in their performance-enhancing protocols.</p>
+         </div>
+      </div>
+    </div>
+    
+    <!-- Background Decor -->
+    <div class="absolute -left-20 -top-20 text-[25vw] font-black text-aa-pale/40 select-none pointer-events-none -z-0">BIO</div>
+  </section>
+
+  <!-- ══════════════ SECTION: THE SYNTHESIS MATRIX ══════════════ -->
+  <section class="py-16 md:py-32 px-6 bg-[#fafafa] border-t border-b border-aa-light">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-24 reveal">
+         <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase mb-6 block uppercase">R&D Lifecycle</span>
+         <h2 class="text-4xl font-black text-aa-charcoal tracking-tighter italic font-serif">The Synthesis Matrix.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">
+         <div class="reveal text-center">
+            <div class="text-[60px] font-black text-aa-charcoal/10 font-serif leading-none italic mb-8">01</div>
+            <h4 class="text-sm font-black text-aa-charcoal mb-4 uppercase tracking-[0.2em]">Feedstock Audit</h4>
+            <p class="text-aa-gray text-[11px] font-semibold leading-relaxed italic">Initial raw material screening via mass spectrometry to verify ester identity and molecular weight integrity.</p>
+         </div>
+         <div class="reveal text-center" style="transition-delay:0.1s">
+            <div class="text-[60px] font-black text-aa-charcoal/10 font-serif leading-none italic mb-8">02</div>
+            <h4 class="text-sm font-black text-aa-charcoal mb-4 uppercase tracking-[0.2em]">Pure Synthesis</h4>
+            <p class="text-aa-gray text-[11px] font-semibold leading-relaxed italic">Pharmaceutical grade cooking in temperature-controlled pressurized nodes to ensure zero oxygen contamination.</p>
+         </div>
+         <div class="reveal text-center" style="transition-delay:0.2s">
+            <div class="text-[60px] font-black text-aa-charcoal/10 font-serif leading-none italic mb-8">03</div>
+            <h4 class="text-sm font-black text-aa-charcoal mb-4 uppercase tracking-[0.2em]">HPLC Clearance</h4>
+            <p class="text-aa-gray text-[11px] font-semibold leading-relaxed italic">Final lot verification through high-pressure liquid chromatography to guarantee a minimum 99.8% pure compound yield.</p>
+         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SECTION: LABORATORY FOOTPRINT ══════════════ -->
+  <section class="py-16 md:py-32 px-6 bg-white overflow-hidden relative">
+     <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div class="reveal group text-center md:text-left">
+           <span class="text-5xl font-black text-aa-charcoal tracking-tighter mb-4 block group-hover:translate-x-2 transition-transform">99.8%</span>
+           <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase italic">Purity Threshold</span>
+        </div>
+        <div class="reveal group text-center md:text-left" style="transition-delay:0.1s">
+           <span class="text-5xl font-black text-aa-charcoal tracking-tighter mb-4 block group-hover:translate-x-2 transition-transform">12/12</span>
+           <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase italic">Batch Compliance</span>
+        </div>
+        <div class="reveal group text-center md:text-left" style="transition-delay:0.2s">
+           <span class="text-5xl font-black text-aa-charcoal tracking-tighter mb-4 block group-hover:translate-x-2 transition-transform">GMP</span>
+           <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase italic">Global Standard</span>
+        </div>
+        <div class="reveal group text-center md:text-left" style="transition-delay:0.3s">
+           <span class="text-5xl font-black text-aa-charcoal tracking-tighter mb-4 block group-hover:translate-x-2 transition-transform">ISO</span>
+           <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase italic">9001 Verified</span>
+        </div>
+     </div>
+
+     <!-- Bottom CTA Node -->
+     <div class="max-w-4xl mx-auto mt-20 md:mt-32 text-center reveal">
+        <h3 class="text-2xl font-black text-aa-charcoal tracking-tight mb-8 italic font-serif">Demand Uncompromising Purity.</h3>
+        <a href="products.html" class="inline-block bg-aa-charcoal text-white px-10 md:px-12 py-4 md:py-5 rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/30 hover:scale-[1.03] transition-all">Explore The Collection</a>
+     </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="bg-white py-20 px-6 border-t border-aa-light">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="font-bold text-2xl text-aa-charcoal font-serif mb-2 italic text-3xl">American <span class="font-sans font-black tracking-[0.2em] text-sm text-aa-silver uppercase ml-1">Anabolics</span></div>
+        <p class="text-aa-silver text-[11px] font-bold tracking-[0.3em]">PERFORMANCE · POWER · PRECISION</p>
+      </div>
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-10 gap-y-6 text-[10px] font-bold uppercase tracking-widest text-aa-silver">
+        <a href="index.html" class="hover:text-aa-charcoal transition-colors">Home</a>
+        <a href="products.html" class="hover:text-aa-charcoal transition-colors">Products</a>
+        <a href="authenticity.html" class="hover:text-aa-charcoal transition-colors">Verification</a>
+        <a href="realfake.html" class="hover:text-aa-charcoal transition-colors">Authenticity</a>
+        <a href="about.html" class="text-aa-charcoal border-b border-aa-charcoal">About</a>
+        <a href="contact.html" class="hover:text-aa-charcoal transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Mobile Menu ───
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+</html>

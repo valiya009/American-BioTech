@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elite Catalog — American Anabolics</title>
+  <meta name="description" content="Explore the full range of American Anabolics pharmaceutical grade performance compounds categorized by scientific application." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aa: {
+              black: '#0a0a0a',
+              dark: '#141414',
+              charcoal: '#1d111e',
+              graphite: '#2a2a2a',
+              steel: '#3a3a3a',
+              gray: '#6b6b6b',
+              silver: '#9a9a9a',
+              light: '#e8e8e8',
+              pale: '#f4f4f4',
+              white: '#fafafa',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+
+    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes heroUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-1 { animation: heroUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both; }
+    .anim-2 { animation: heroUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
+    
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .feat-card { transition: all 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .feat-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    .shine { position: relative; overflow: hidden; }
+    .shine::after {
+      content: ''; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+      transform: skewX(-20deg); animation: shine 4s infinite;
+    }
+    @keyframes shine { 0% { left: -60%; } 100% { left: 130%; } }
+
+    html { scroll-behavior: smooth; }
+
+    /* Filter Active Styles */
+    .filter-btn.active { color: #1d111e; font-weight: 800; border-left: 4px solid #1d111e; padding-left: 1.5rem; }
+    .filter-chip.active { background-color: #1d111e; color: white; border-color: #1d111e; }
+  </style>
+</head>
+<body class="bg-white text-aa-black overflow-x-hidden">
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="w-full bg-white/90 backdrop-blur-xl border-b border-aa-light sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="group">
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xl text-aa-charcoal font-serif tracking-wide italic text-2xl">American</span>
+          <span class="text-[9px] tracking-[0.4em] text-aa-silver uppercase font-bold">ANABOLICS</span>
+        </div>
+      </a>
+      <ul class="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide">
+        <li><a href="index.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Home</a></li>
+        <li><a href="products.html" class="text-aa-charcoal border-b-2 border-aa-charcoal pb-1">Products</a></li>
+        <li><a href="authenticity.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Verification</a></li>
+        <li><a href="realfake.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Authenticity</a></li>
+        <li><a href="about.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">About</a></li>
+        <li><a href="contact.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Contact</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-aa-charcoal hover:text-aa-black transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+      class="hidden md:hidden px-6 pb-6 flex flex-col gap-4 text-sm font-semibold border-t border-aa-light bg-white/95">
+      <a href="index.html" class="text-aa-charcoal pt-4">Home</a>
+      <a href="products.html" class="text-aa-charcoal">Products</a>
+      <a href="authenticity.html" class="text-aa-gray">Verification</a>
+      <a href="realfake.html" class="text-aa-gray">Authenticity</a>
+      <a href="about.html" class="text-aa-gray">About</a>
+      <a href="contact.html" class="text-aa-gray">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="pt-32 pb-20 px-6 bg-[#fafafa] border-b border-aa-light relative overflow-hidden">
+     <!-- Subtle Decor -->
+    <div class="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-black text-aa-pale/60 select-none opacity-40 -z-0">AA</div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="anim-1 text-[11px] font-bold tracking-[0.4em] text-aa-silver uppercase mb-6 block">Premium Compound Library</span>
+      <h1 class="anim-2 text-4xl sm:text-6xl md:text-7xl font-black text-aa-charcoal tracking-tighter mb-8 font-serif italic leading-none">Elite Collection</h1>
+      <p class="anim-1 text-aa-gray text-xl font-medium leading-relaxed max-w-2xl mx-auto italic">
+        Organized by pharmaceutical category to support specific research and performance milestones.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══════════════ LAYOUT WRAPPER ══════════════ -->
+  <div class="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col lg:flex-row gap-12 lg:gap-16 relative">
+    
+    <!-- ─── SIDEBAR FILTER (DESKTOP) ─── -->
+    <aside class="hidden lg:block w-64 shrink-0 h-fit sticky top-32">
+      <div class="mb-12">
+        <span class="text-[10px] font-black tracking-[0.4em] text-aa-silver uppercase mb-8 block">Category Filter</span>
+        <nav class="flex flex-col gap-6">
+          <button onclick="filterProducts('all')" class="filter-btn active text-left text-aa-silver hover:text-aa-charcoal transition-all text-sm font-bold tracking-widest uppercase">Show All Compounds</button>
+          <button onclick="filterProducts('injectables')" class="filter-btn text-left text-aa-silver hover:text-aa-charcoal transition-all text-sm font-bold tracking-widest uppercase">Injectable Research</button>
+          <button onclick="filterProducts('orals')" class="filter-btn text-left text-aa-silver hover:text-aa-charcoal transition-all text-sm font-bold tracking-widest uppercase">Molecular Orals</button>
+          <button onclick="filterProducts('blends')" class="filter-btn text-left text-aa-silver hover:text-aa-charcoal transition-all text-sm font-bold tracking-widest uppercase">Elite Specialty Blends</button>
+        </nav>
+      </div>
+
+      <div class="p-8 bg-aa-pale rounded-3xl border border-aa-light">
+        <div class="text-[10px] font-black tracking-widest text-aa-charcoal uppercase mb-4">Laboratory ID</div>
+        <div class="text-xs text-aa-silver font-medium leading-relaxed italic border-l-2 border-aa-charcoal pl-4">
+          All compounds verified via High-Pressure Liquid Chromatography (HPLC).
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MOBILE FILTER (CHIPS) ─── -->
+    <div class="lg:hidden flex overflow-x-auto gap-4 pb-8 mb-10 no-scrollbar">
+      <button onclick="filterProducts('all')" class="filter-chip active shrink-0 px-6 py-3 rounded-full border border-aa-light text-[10px] font-black uppercase tracking-widest transition-all">All</button>
+      <button onclick="filterProducts('injectables')" class="filter-chip shrink-0 px-6 py-3 rounded-full border border-aa-light text-[10px] font-black uppercase tracking-widest transition-all">Injectables</button>
+      <button onclick="filterProducts('orals')" class="filter-chip shrink-0 px-6 py-3 rounded-full border border-aa-light text-[10px] font-black uppercase tracking-widest transition-all">Orals</button>
+      <button onclick="filterProducts('blends')" class="filter-chip shrink-0 px-6 py-3 rounded-full border border-aa-light text-[10px] font-black uppercase tracking-widest transition-all">Blends</button>
+    </div>
+
+    <!-- ─── PRODUCT CONTENT AREA ─── -->
+    <div class="flex-grow space-y-20 md:space-y-32" id="productGrid">
+      
+      <!-- Category 1: Injectables -->
+      <div id="injectables" class="category-group reveal transition-all duration-500">
+        <div class="mb-14 flex items-center gap-6">
+          <div class="h-[1px] flex-grow bg-aa-light"></div>
+          <h2 class="text-2xl font-black text-aa-charcoal tracking-tighter uppercase italic font-serif px-6">Injectable Research</h2>
+          <div class="h-[1px] flex-grow bg-aa-light"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+           <!-- Product Card -->
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Shredding</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="CUT PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">CUT PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">100mg/ml · Hybrid Blend</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+           
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Mass Gain</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="BULK PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">BULK PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">400mg/ml · Sustained Release</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Foundation</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="TEST PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">TEST PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">250mg/ml · Pure Cypionate</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+        </div>
+      </div>
+
+      <!-- Category 2: Orals -->
+      <div id="orals" class="category-group reveal transition-all duration-500">
+        <div class="mb-14 flex items-center gap-6">
+          <div class="h-[1px] flex-grow bg-aa-light"></div>
+          <h2 class="text-2xl font-black text-aa-charcoal tracking-tighter uppercase italic font-serif px-6">Molecular Orals</h2>
+          <div class="h-[1px] flex-grow bg-aa-light"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Definition</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="ANVAR PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">ANVAR PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">10mg · Pure Oxandrolone</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Expansion</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="D-BOL PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">D-BOL PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">25mg · Methandienone</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Shredding</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="OXA PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">OXA PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">25mg · Oxandrolone</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+        </div>
+      </div>
+
+      <!-- Category 3: Blends -->
+      <div id="blends" class="category-group reveal transition-all duration-500">
+        <div class="mb-14 flex items-center gap-6">
+          <div class="h-[1px] flex-grow bg-aa-light"></div>
+          <h2 class="text-2xl font-black text-aa-charcoal tracking-tighter uppercase italic font-serif px-6">Specialty Blends</h2>
+          <div class="h-[1px] flex-grow bg-aa-light"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Elite Power</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="TRENO PRO" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">TRENO PRO</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">100mg/ml · Acetate</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Superior Blend</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/m3.webp" alt="HEXAGAM 76.5" class="w-40 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">HEXAGAM 76.5</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">76.5mg/ml · Hexa Blend</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+
+           <div class="feat-card bg-white rounded-[2.5rem] p-8 md:p-10 border border-aa-light flex flex-col items-center text-center">
+              <div class="text-[9px] font-black tracking-widest text-aa-charcoal/30 uppercase mb-8 py-1.5 px-4 bg-aa-pale rounded-full">Extreme Mass</div>
+              <div class="mb-10 float-anim">
+                <img src="Image/p2.png" alt="MEGA BULK 500" class="w-32 object-contain drop-shadow-2xl" />
+              </div>
+              <h3 class="text-2xl font-black text-aa-charcoal mb-2 italic font-serif">MEGA BULK 500</h3>
+              <p class="text-[10px] font-black text-aa-silver uppercase tracking-widest mb-8">500mg/ml · Triple Blend</p>
+              <a href="contact.html" class="shine w-full bg-aa-charcoal text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Ask for Inquiry</a>
+           </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="bg-white py-20 px-6 border-t border-aa-light">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="font-bold text-2xl text-aa-charcoal font-serif mb-2 italic">American <span class="font-sans font-black tracking-[0.2em] text-sm text-aa-silver uppercase ml-1">Anabolics</span></div>
+        <p class="text-aa-silver text-[11px] font-bold tracking-[0.3em]">PERFORMANCE · POWER · PRECISION</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-10 gap-y-6 text-[10px] font-bold uppercase tracking-widest text-aa-silver">
+          <a href="products.html" class="hover:text-aa-charcoal transition-colors">Products</a>
+          <a href="authenticity.html" class="hover:text-aa-charcoal transition-colors">Verification</a>
+          <a href="realfake.html" class="hover:text-aa-charcoal transition-colors">Authenticity</a>
+          <a href="about.html" class="hover:text-aa-charcoal transition-colors">About</a>
+          <a href="contact.html" class="hover:text-aa-charcoal transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Mobile Menu ───
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    // ─── FILTER LOGIC ───
+    function filterProducts(category) {
+      const groups = document.querySelectorAll('.category-group');
+      const sideBtns = document.querySelectorAll('.filter-btn');
+      const sideChips = document.querySelectorAll('.filter-chip');
+
+      // Update Sidebar Buttons
+      sideBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('onclick').includes(`'${category}'`)) btn.classList.add('active');
+      });
+
+      // Update Mobile Chips
+      sideChips.forEach(chip => {
+        chip.classList.remove('active');
+        if (chip.getAttribute('onclick').includes(`'${category}'`)) chip.classList.add('active');
+      });
+
+      groups.forEach(group => {
+        group.style.opacity = '0';
+        group.style.transform = 'translateY(10px)';
+        
+        setTimeout(() => {
+          if (category === 'all' || group.id === category) {
+            group.classList.remove('hidden');
+            setTimeout(() => {
+              group.style.opacity = '1';
+              group.style.transform = 'translateY(0)';
+            }, 50);
+          } else {
+            group.classList.add('hidden');
+          }
+        }, 400);
+      });
+    }
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+
+    // Initialize Scroll Reveal to Show All
+    setTimeout(() => {
+        document.querySelectorAll('.category-group').forEach(g => g.classList.add('visible'));
+    }, 100);
+  </script>
+</body>
+</html>

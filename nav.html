@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>British Pharma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="w-full border-b border-gray-200 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/British_Pharma_logo.png/120px-British_Pharma_logo.png"
+             alt="British Pharma Logo"
+             class="h-12 w-auto"
+             onerror="this.style.display='none'" />
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xl tracking-wide text-gray-900" style="font-family: serif;">
+            <span class="italic">British</span><sup class="text-xs">®</sup>
+          </span>
+          <span class="text-xs tracking-widest text-gray-600 uppercase">P H A R M A</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="hidden md:flex items-center gap-8 text-gray-700 text-sm font-medium">
+        <li><a href="index.html" class="hover:text-gray-900 transition-colors">Home</a></li>
+        <li><a href="products.html" class="hover:text-gray-900 transition-colors">Products</a></li>
+        <li><a href="authenticity.html" class="hover:text-gray-900 transition-colors">Authenticity</a></li>
+        <li><a href="realfake.html" class="hover:text-gray-900 transition-colors">Real / Fake</a></li>
+        <li><a href="about.html" class="hover:text-gray-900 transition-colors">About</a></li>
+        <li><a href="contact.html" class="hover:text-gray-900 transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3 text-sm text-gray-700 font-medium">
+      <a href="index.html" class="hover:text-gray-900">Home</a>
+      <a href="products.html" class="hover:text-gray-900">Products</a>
+      <a href="authenticity.html" class="hover:text-gray-900">Authenticity</a>
+      <a href="realfake.html" class="hover:text-gray-900">Real / Fake</a>
+      <a href="about.html" class="hover:text-gray-900

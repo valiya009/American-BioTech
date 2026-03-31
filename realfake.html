@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Authentication Protocol — American Anabolics</title>
+  <meta name="description" content="Official 6-step authentication guide for American Anabolics pharmaceutical grade performance compounds." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aa: {
+              black: '#0a0a0a',
+              charcoal: '#1d111e',
+              silver: '#9a9a9a',
+              light: '#e8e8e8',
+              pale: '#f4f4f4',
+              white: '#fafafa',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+
+    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes heroUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-up { animation: heroUp 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+    
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .feat-card { transition: all 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .feat-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+
+    .shine { position: relative; overflow: hidden; }
+    .shine::after {
+      content: ''; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+      transform: skewX(-20deg); animation: shine 4s infinite;
+    }
+    @keyframes shine { 0% { left: -60%; } 100% { left: 130%; } }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-white text-aa-black overflow-x-hidden">
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="w-full bg-white/90 backdrop-blur-xl border-b border-aa-light sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="group">
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xl text-aa-charcoal font-serif tracking-wide italic text-2xl">American</span>
+          <span class="text-[9px] tracking-[0.4em] text-aa-silver uppercase font-bold">ANABOLICS</span>
+        </div>
+      </a>
+      <ul class="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide">
+        <li><a href="index.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Home</a></li>
+        <li><a href="products.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Products</a></li>
+        <li><a href="authenticity.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Verification</a></li>
+        <li><a href="realfake.html" class="text-aa-charcoal border-b-2 border-aa-charcoal pb-1">Authenticity</a></li>
+        <li><a href="about.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">About</a></li>
+        <li><a href="contact.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Contact</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-aa-charcoal hover:text-aa-black transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+      class="hidden md:hidden px-6 pb-6 flex flex-col gap-4 text-sm font-semibold border-t border-aa-light bg-white/95">
+      <a href="index.html" class="text-aa-charcoal pt-4">Home</a>
+      <a href="products.html" class="text-aa-gray">Products</a>
+      <a href="authenticity.html" class="text-aa-gray">Verification</a>
+      <a href="realfake.html" class="text-aa-charcoal">Authenticity</a>
+      <a href="about.html" class="text-aa-gray">About</a>
+      <a href="contact.html" class="text-aa-gray">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="pt-24 pb-16 px-6 bg-[#fafafa] border-b border-aa-light text-center relative overflow-hidden">
+     <!-- Background Decor -->
+    <div class="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-black text-aa-pale/60 select-none pointer-events-none opacity-40 -z-0">AA</div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <span class="hero-up text-[10px] font-bold tracking-[0.4em] text-aa-silver uppercase mb-6 block" style="animation-delay:0.1s">Official Security Standards</span>
+      <h1 class="hero-up text-4xl sm:text-5xl md:text-6xl font-black text-aa-charcoal tracking-tighter mb-8 font-serif italic leading-none" style="animation-delay:0.2s">Batch Authentication Guide</h1>
+      <p class="hero-up text-aa-gray text-lg font-medium max-w-2xl mx-auto italic leading-relaxed" style="animation-delay:0.3s">
+        Our proprietary 6-step protocol ensures every compound synthesized by American Anabolics reaches you with total genetic purity and verified traceability.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══════════════ TOP ACTION: VERIFICATION INPUT ══════════════ -->
+  <section class="py-16 md:py-20 px-6 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal bg-white rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-10 border border-aa-light shadow-xl text-center">
+         <span class="text-[10px] font-black tracking-widest text-aa-charcoal uppercase mb-6 block">Enter Security Identifier</span>
+         <div class="flex flex-col md:flex-row gap-4 items-center max-w-lg mx-auto">
+            <input type="text" placeholder="CODE (E.G. A528HGSR)" class="w-full bg-aa-pale border border-aa-light px-8 py-4 rounded-xl text-aa-charcoal font-black tracking-[0.2em] focus:outline-none focus:bg-white transition-all text-center uppercase text-sm" />
+            <button class="shine w-full md:w-auto bg-aa-charcoal text-white px-10 py-4 rounded-xl text-xs font-black uppercase tracking-widest shadow-xl shadow-aa-charcoal/20">Verify Access</button>
+         </div>
+         <p class="mt-6 text-[9px] font-bold text-aa-silver uppercase tracking-widest leading-loose">Rules: 8–12 Characters · Uppercase Letters (A–Z) & Digits (0–9)</p>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+         <div class="reveal bg-[#fafafa] p-8 rounded-2xl border border-aa-light flex flex-col items-center text-center">
+            <span class="text-[9px] font-black text-aa-charcoal/40 uppercase mb-2">Global Protocols Conducted</span>
+            <span class="text-4xl font-black text-aa-charcoal tracking-tighter">223,015</span>
+         </div>
+         <div class="reveal bg-white p-8 rounded-2xl border border-aa-light flex flex-col items-center text-center shadow-sm" style="transition-delay:0.1s">
+            <span class="text-[9px] font-black text-aa-charcoal/40 uppercase mb-2">Official Domain</span>
+            <span class="text-xs font-bold text-aa-charcoal">www.american-anabolics.com <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[8px] ml-1 uppercase">Original</span></span>
+         </div>
+         <div class="reveal bg-white p-8 rounded-2xl border border-aa-light flex flex-col items-center text-center shadow-sm" style="transition-delay:0.2s">
+            <span class="text-[9px] font-black text-aa-charcoal/40 uppercase mb-2">Fraudulent Alert</span>
+            <span class="text-xs font-bold text-aa-charcoal text-red-400">www.americananabolics.co <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-[8px] ml-1 uppercase">Fake</span></span>
+         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 6-STEP PROTOCOL GRID ══════════════ -->
+  <section class="py-16 md:py-24 px-6 bg-white border-t border-aa-light">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-center mb-16 md:mb-20 reveal">
+         <h2 class="text-2xl md:text-3xl font-black text-aa-charcoal tracking-tighter italic font-serif leading-tight">Authentication Guidelines (Step-by-step)</h2>
+         <p class="text-aa-silver text-xs font-bold uppercase tracking-widest mt-4">Follow these clinical steps to verify your pack legacy.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        
+        <!-- Step 1 -->
+        <div class="feat-card bg-white rounded-[2rem] p-8 border border-aa-light reveal flex flex-col">
+           <div class="relative h-56 rounded-2xl overflow-hidden mb-8 border border-aa-light bg-aa-pale">
+              <img src="Image/a1.png" alt="Step 1" class="w-full h-full object-cover">
+              <div class="absolute top-4 left-4 w-10 h-10 bg-aa-charcoal text-white flex items-center justify-center rounded-full text-xs font-black italic font-serif">01</div>
+           </div>
+           <h3 class="text-xl font-black text-aa-charcoal mb-4 uppercase tracking-tighter italic">Scratch & Reveal</h3>
+           <p class="text-aa-gray text-xs leading-relaxed font-semibold flex-grow italic font-serif">Gently scratch the security panel located on the lateral side of the pharmaceutical box to reveal your unique 12-digit code.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="feat-card bg-white rounded-[2rem] p-8 border border-aa-light reveal flex flex-col" style="transition-delay:0.1s">
+            <div class="relative h-56 rounded-2xl overflow-hidden mb-8 border border-aa-light bg-aa-pale">
+               <img src="Image/a2.png" alt="Step 2" class="w-full h-full object-cover">
+               <div class="absolute top-4 left-4 w-10 h-10 bg-aa-charcoal text-white flex items-center justify-center rounded-full text-xs font-black italic font-serif">02</div>
+            </div>
+            <h3 class="text-xl font-black text-aa-charcoal mb-4 uppercase tracking-tighter italic">Scan or Visit Node</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold flex-grow italic font-serif">Utilize our high-speed QR scan or manually enter the official portal at <b>www.american-anabolics.com</b> in your browser terminal.</p>
+         </div>
+
+         <!-- Step 3 -->
+         <div class="feat-card bg-white rounded-[2rem] p-8 border border-aa-light reveal flex flex-col" style="transition-delay:0.2s">
+            <div class="relative h-56 rounded-2xl overflow-hidden mb-8 border border-aa-light bg-aa-pale">
+               <img src="Image/a3.png" alt="Step 3" class="w-full h-full object-cover">
+               <div class="absolute top-4 left-4 w-10 h-10 bg-aa-charcoal text-white flex items-center justify-center rounded-full text-xs font-black italic font-serif">03</div>
+            </div>
+            <h3 class="text-xl font-black text-aa-charcoal mb-4 uppercase tracking-tighter italic">Enter Identifier</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold flex-grow italic font-serif">Input the alpha-numeric string into the secure verification prompt exactly as shown. Uppercase characters are required.</p>
+         </div>
+
+         <!-- Step 4 -->
+         <div class="feat-card bg-white rounded-[2rem] p-8 border border-aa-light reveal flex flex-col" style="transition-delay:0.3s">
+            <div class="relative h-56 rounded-2xl overflow-hidden mb-8 border border-aa-light bg-aa-pale">
+               <img src="Image/a4.png" alt="Step 4" class="w-full h-full object-cover">
+               <div class="absolute top-4 left-4 w-10 h-10 bg-aa-charcoal text-white flex items-center justify-center rounded-full text-xs font-black italic font-serif">04</div>
+            </div>
+            <h3 class="text-xl font-black text-aa-charcoal mb-4 uppercase tracking-tighter italic">Match Batch Data</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold flex-grow italic font-serif">Confirm that the batch number and synthesis dates shown in the portal result match the printed data on your physical bottle or box.</p>
+         </div>
+
+         <!-- Step 5 -->
+         <div class="feat-card bg-white rounded-[2rem] p-8 border border-aa-light reveal flex flex-col" style="transition-delay:0.4s">
+            <div class="relative h-56 rounded-2xl overflow-hidden mb-8 border border-aa-light bg-aa-pale">
+               <img src="Image/a5.png" alt="Step 5" class="w-full h-full object-cover">
+               <div class="absolute top-4 left-4 w-10 h-10 bg-aa-charcoal text-white flex items-center justify-center rounded-full text-xs font-black italic font-serif">05</div>
+            </div>
+            <h3 class="text-xl font-black text-aa-charcoal mb-4 uppercase tracking-tighter italic">Verify OVD Hologram</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold flex-grow italic font-serif">Tilt the package to check the micro-text on the hologram. Genuine seals should be crisp and shift color at 45° angles.</p>
+         </div>
+
+         <!-- Step 6 -->
+         <div class="feat-card bg-white rounded-[2rem] p-8 border border-aa-light reveal flex flex-col" style="transition-delay:0.5s">
+            <div class="relative h-56 rounded-2xl overflow-hidden mb-8 border border-aa-light bg-aa-pale">
+               <img src="Image/a6.png" alt="Step 6" class="w-full h-full object-cover">
+               <div class="absolute top-4 left-4 w-10 h-10 bg-aa-charcoal text-white flex items-center justify-center rounded-full text-xs font-black italic font-serif">06</div>
+            </div>
+            <h3 class="text-xl font-black text-aa-charcoal mb-4 uppercase tracking-tighter italic">Report Phishing</h3>
+            <p class="text-aa-gray text-xs leading-relaxed font-semibold flex-grow italic font-serif">If you are redirected to any domain other than <b>american-anabolics.com</b>, cease input immediately and report the URL node.</p>
+         </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ LARGE SAFETY NOTICE ══════════════ -->
+  <section class="py-16 md:py-24 px-6 bg-white">
+     <div class="max-w-7xl mx-auto">
+        <div class="reveal bg-[#fff4e8] p-8 md:p-12 rounded-[2rem] md:rounded-[2.5rem] border border-[#ffe0c0] text-center">
+           <p class="text-aa-charcoal text-sm font-semibold max-w-4xl mx-auto leading-relaxed">
+             <span class="font-black text-aa-charcoal uppercase tracking-widest block mb-4">Dear Valued Customers,</span>
+             Please authenticate any American Anabolics product ONLY through our official website nodes at <b>www.american-anabolics.com</b>. We take legal action against fraudulent illicit sites (e.g., americananabolics.co). Report suspicious activity immediately to our compliance department.
+           </p>
+        </div>
+     </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="bg-white py-20 px-6 border-t border-aa-light">
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-10 gap-y-6 text-[10px] font-bold uppercase tracking-widest text-aa-silver">
+        <a href="index.html" class="hover:text-aa-charcoal transition-colors">Home</a>
+        <a href="products.html" class="hover:text-aa-charcoal transition-colors">Products</a>
+        <a href="authenticity.html" class="hover:text-aa-charcoal transition-colors">Verification</a>
+        <a href="realfake.html" class="text-aa-charcoal border-b border-aa-charcoal">Authenticity</a>
+        <a href="about.html" class="hover:text-aa-charcoal transition-colors">About</a>
+        <a href="contact.html" class="hover:text-aa-charcoal transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Mobile Menu ───
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+</html>

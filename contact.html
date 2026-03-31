@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Inquiry — American Anabolics</title>
+  <meta name="description" content="Reach out to the American Anabolics team for professional inquiries and compound consultations." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aa: {
+              black: '#0a0a0a',
+              charcoal: '#1d111e',
+              silver: '#9a9a9a',
+              light: '#e8e8e8',
+              pale: '#f4f4f4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+    
+    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+
+    /* ─── ANIMATIONS ─── */
+    .hero-up { animation: heroUp 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes heroUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .glow-input:focus { border-color: rgba(29, 17, 30, 0.4); box-shadow: 0 0 15px rgba(29, 17, 30, 0.05); }
+  </style>
+</head>
+<body class="bg-white text-aa-black overflow-x-hidden">
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="w-full bg-white/90 backdrop-blur-xl border-b border-aa-light sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="group">
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xl text-aa-charcoal font-serif tracking-wide italic text-2xl">American</span>
+          <span class="text-[9px] tracking-[0.4em] text-aa-silver uppercase font-bold">ANABOLICS</span>
+        </div>
+      </a>
+      <ul class="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide">
+        <li><a href="index.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Home</a></li>
+        <li><a href="products.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Products</a></li>
+        <li><a href="authenticity.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Verification</a></li>
+        <li><a href="realfake.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Authenticity</a></li>
+        <li><a href="about.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">About</a></li>
+        <li><a href="contact.html" class="text-aa-charcoal border-b-2 border-aa-charcoal pb-1">Contact</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-aa-charcoal hover:text-aa-black transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+      class="hidden md:hidden px-6 pb-6 flex flex-col gap-4 text-sm font-semibold border-t border-aa-light bg-white/95">
+      <a href="index.html" class="text-aa-charcoal pt-4">Home</a>
+      <a href="products.html" class="text-aa-gray">Products</a>
+      <a href="authenticity.html" class="text-aa-gray">Verification</a>
+      <a href="realfake.html" class="text-aa-gray">Authenticity</a>
+      <a href="about.html" class="text-aa-gray">About</a>
+      <a href="contact.html" class="text-aa-charcoal">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="pt-24 pb-16 px-6 bg-[#fafafa] border-b border-aa-light text-center">
+    <div class="max-w-4xl mx-auto">
+      <span class="hero-up text-[10px] font-bold tracking-[0.4em] text-aa-silver uppercase mb-4 block" style="animation-delay:0.1s">Direct Consultation</span>
+      <h1 class="hero-up text-4xl sm:text-5xl md:text-6xl font-black text-aa-charcoal tracking-tighter mb-6 font-serif italic" style="animation-delay:0.2s">Secure Correspondence</h1>
+      <p class="hero-up text-aa-gray text-base md:text-lg font-medium max-w-2xl mx-auto italic leading-relaxed" style="animation-delay:0.3s">
+        Our elite support team is prepared to assist you with secure inquiries and pharmaceutical compound data.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══════════════ CONTACT CONTENT ══════════════ -->
+  <section class="py-16 md:py-24 px-6 bg-white overflow-hidden relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+      
+      <!-- Side A: Form -->
+      <div class="reveal">
+         <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+               <div class="space-y-2">
+                  <label class="text-[10px] font-bold tracking-widest text-aa-silver uppercase italic">Full Name</label>
+                  <input type="text" class="glow-input w-full bg-aa-pale/50 border border-aa-light px-6 py-4 rounded-xl text-aa-charcoal font-medium focus:outline-none transition-all placeholder-aa-silver/40" placeholder="Johnathan Doe" />
+               </div>
+               <div class="space-y-2">
+                  <label class="text-[10px] font-bold tracking-widest text-aa-silver uppercase italic">Email Address</label>
+                  <input type="email" class="glow-input w-full bg-aa-pale/50 border border-aa-light px-6 py-4 rounded-xl text-aa-charcoal font-medium focus:outline-none transition-all placeholder-aa-silver/40" placeholder="contact@elite.com" />
+               </div>
+            </div>
+            
+            <div class="space-y-2">
+               <label class="text-[10px] font-bold tracking-widest text-aa-silver uppercase italic">Inquiry Subject</label>
+               <select class="glow-input w-full bg-aa-pale/50 border border-aa-light px-6 py-4 rounded-xl text-aa-charcoal font-medium focus:outline-none transition-all">
+                  <option>Batch Verification Assistance</option>
+                  <option>Wholesale Product Inquiry</option>
+                  <option>Scientific Consultation</option>
+                  <option>Report Counterfeit markers</option>
+               </select>
+            </div>
+            
+            <div class="space-y-2">
+               <label class="text-[10px] font-bold tracking-widest text-aa-silver uppercase italic">Detailed Message</label>
+               <textarea rows="6" class="glow-input w-full bg-aa-pale/50 border border-aa-light px-6 py-4 rounded-xl text-aa-charcoal font-medium focus:outline-none transition-all placeholder-aa-silver/40" placeholder="State your request with precision..."></textarea>
+            </div>
+            
+            <button class="w-full bg-aa-charcoal text-white py-5 rounded-xl text-xs font-black tracking-[0.3em] uppercase hover:bg-black transition-all shadow-xl shadow-aa-charcoal/20 active:scale-[0.98]">
+               Transmit Secure Message
+            </button>
+         </form>
+      </div>
+
+      <!-- Side B: Info -->
+      <div class="reveal flex flex-col justify-center" style="transition-delay:0.2s">
+         <div class="space-y-12">
+            <div>
+               <h3 class="text-xs font-black text-aa-charcoal tracking-[0.4em] uppercase mb-4">Institutional Reach</h3>
+               <p class="text-aa-gray text-sm leading-relaxed italic mb-2">Our physical laboratory and secure headquarters operate under federal pharmaceutical surveillance.</p>
+               <p class="text-aa-charcoal font-black text-xl">USA Synthesis Facility · Los Angeles, CA</p>
+            </div>
+            
+            <div>
+               <h3 class="text-xs font-black text-aa-charcoal tracking-[0.4em] uppercase mb-4">Direct Connectivity</h3>
+               <div class="space-y-3">
+                  <p class="text-aa-gray text-sm italic">Secure Communications Host: <span class="text-aa-charcoal font-black not-italic ml-2 tracking-wide">SECURE@AMERICAN-ANABOLICS.COM</span></p>
+                  <p class="text-aa-gray text-sm italic">Consultation Hotline: <span class="text-aa-charcoal font-black not-italic ml-2 tracking-wide">+1 800-ANABOLIC</span></p>
+               </div>
+            </div>
+            
+            <div class="pt-8 border-t border-aa-light flex gap-8">
+               <div class="group cursor-pointer">
+                  <span class="text-[10px] font-black tracking-widest text-aa-silver group-hover:text-aa-charcoal transition-colors">TELEGRAM</span>
+               </div>
+               <div class="group cursor-pointer">
+                  <span class="text-[10px] font-black tracking-widest text-aa-silver group-hover:text-aa-charcoal transition-colors">SIGNAL [SECURE]</span>
+               </div>
+               <div class="group cursor-pointer">
+                  <span class="text-[10px] font-black tracking-widest text-aa-silver group-hover:text-aa-charcoal transition-colors">X / TWITTER</span>
+               </div>
+            </div>
+         </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="bg-white py-20 px-6 border-t border-aa-light">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="font-bold text-2xl text-aa-charcoal font-serif mb-2 italic">American <span class="font-sans font-black tracking-[0.2em] text-sm text-aa-silver uppercase ml-1">Anabolics</span></div>
+        <p class="text-aa-silver text-[11px] font-bold tracking-[0.3em]">PERFORMANCE · POWER · PRECISION</p>
+      </div>
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-10 gap-y-6 text-[10px] font-bold uppercase tracking-widest text-aa-silver">
+        <a href="index.html" class="hover:text-aa-charcoal transition-colors">Home</a>
+        <a href="products.html" class="hover:text-aa-charcoal transition-colors">Products</a>
+        <a href="authenticity.html" class="hover:text-aa-charcoal transition-colors">Verification</a>
+        <a href="realfake.html" class="hover:text-aa-charcoal transition-colors">Authenticity</a>
+        <a href="about.html" class="hover:text-aa-charcoal transition-colors">About</a>
+        <a href="contact.html" class="text-aa-charcoal border-b border-aa-charcoal">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Mobile Menu ───
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+</html>

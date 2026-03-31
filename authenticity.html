@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Verification — American Anabolics</title>
+  <meta name="description"
+    content="Verify your American Anabolics products through our secure batch authentication portal." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aa: {
+              black: '#0a0a0a',
+              dark: '#141414',
+              charcoal: '#1d111e',
+              graphite: '#2a2a2a',
+              steel: '#3a3a3a',
+              gray: '#6b6b6b',
+              silver: '#9a9a9a',
+              light: '#e8e8e8',
+              pale: '#f4f4f4',
+              white: '#fafafa',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+
+    * {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes heroUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-1 {
+      animation: heroUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .anim-2 {
+      animation: heroUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: skewX(-20deg);
+      animation: shine 4s infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        left: -60%;
+      }
+
+      100% {
+        left: 130%;
+      }
+    }
+
+    .glow-input:focus {
+      border-color: rgba(29, 17, 30, 0.4);
+      box-shadow: 0 0 15px rgba(29, 17, 30, 0.05);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-aa-black overflow-x-hidden">
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="w-full bg-white/90 backdrop-blur-xl border-b border-aa-light sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="group">
+        <div class="flex flex-col leading-tight">
+          <span class="font-bold text-xl text-aa-charcoal font-serif tracking-wide italic text-2xl">American</span>
+          <span class="text-[9px] tracking-[0.4em] text-aa-silver uppercase font-bold">ANABOLICS</span>
+        </div>
+      </a>
+      <ul class="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide">
+        <li><a href="index.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Home</a></li>
+        <li><a href="products.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Products</a></li>
+        <li><a href="authenticity.html" class="text-aa-charcoal border-b-2 border-aa-charcoal pb-1">Verification</a>
+        </li>
+        <li><a href="realfake.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Authenticity</a></li>
+        <li><a href="about.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">About</a></li>
+        <li><a href="contact.html" class="text-aa-gray hover:text-aa-charcoal transition-colors">Contact</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-aa-charcoal hover:text-aa-black transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+      class="hidden md:hidden px-6 pb-6 flex flex-col gap-4 text-sm font-semibold border-t border-aa-light bg-white/95">
+      <a href="index.html" class="text-aa-charcoal pt-4">Home</a>
+      <a href="products.html" class="text-aa-gray">Products</a>
+      <a href="authenticity.html" class="text-aa-charcoal">Verification</a>
+      <a href="realfake.html" class="text-aa-gray">Authenticity</a>
+      <a href="about.html" class="text-aa-gray">About</a>
+      <a href="contact.html" class="text-aa-gray">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header class="pt-32 pb-20 px-6 bg-[#fafafa] border-b border-aa-light relative overflow-hidden">
+    <!-- Subtle Decor -->
+    <div
+      class="absolute -right-20 top-1/2 -translate-y-1/2 text-[30vw] font-black text-aa-pale/60 select-none opacity-40 -z-0">
+      AA</div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="anim-1 text-[11px] font-bold tracking-[0.4em] text-aa-silver uppercase mb-6 block">Security &
+        Traceability</span>
+      <h1
+        class="anim-2 text-4xl sm:text-6xl md:text-7xl font-black text-aa-charcoal tracking-tighter mb-8 font-serif italic leading-none">
+        Batch Authentication</h1>
+      <p class="anim-1 text-aa-gray text-xl font-medium leading-relaxed max-w-2xl mx-auto italic">
+        Every American Anabolics product features a unique security identifier to ensure total compound integrity.
+      </p>
+    </div>
+  </header>
+
+  <!-- ══════════════ VERIFICATION PORTAL (WHITE THEME OVERHAUL) ══════════════ -->
+  <section class="py-32 px-6 bg-white overflow-hidden relative">
+    <div class="max-w-5xl mx-auto relative z-10">
+
+      <!-- Verification UI (Clinical Terminal) -->
+      <div
+        class="reveal bg-[#fafafa] rounded-[2rem] md:rounded-[3rem] p-8 md:p-24 shadow-2xl relative overflow-hidden border border-aa-light">
+
+        <!-- Terminal Header Decor -->
+        <div
+          class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-aa-charcoal/10 to-transparent">
+        </div>
+
+        <div class="relative z-10 text-center">
+          <div class="flex items-center justify-center gap-4 mb-10 opacity-70">
+            <div class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></div>
+            <span class="text-[10px] font-black tracking-[0.5em] text-aa-charcoal uppercase">Secure Connection Active:
+              AA-AUTH_v2</span>
+          </div>
+
+          <h2
+            class="text-3xl md:text-5xl font-black mb-10 tracking-tighter font-serif italic leading-tight text-aa-charcoal">
+            Verify Product Legitimacy.</h2>
+
+          <div class="max-w-xl mx-auto bg-white rounded-[2rem] p-10 border border-aa-light shadow-sm mb-12">
+            <div class="flex flex-col md:flex-row gap-5 items-center">
+              <div class="relative w-full">
+                <input type="text" placeholder="ENTER 12-DIGIT BATCH CODE" id="serialInput"
+                  class="glow-input w-full bg-aa-pale border border-aa-light px-8 py-6 rounded-2xl text-aa-charcoal font-black tracking-[0.2em] focus:outline-none focus:bg-white transition-all placeholder-aa-silver text-center text-sm" />
+              </div>
+              <button onclick="mockVerify()"
+                class="shine w-full md:w-auto bg-aa-charcoal text-white px-12 py-6 rounded-2xl text-xs font-black uppercase tracking-widest transition-all active:scale-95 shadow-xl shadow-aa-charcoal/20 group">
+                Verify <span class="ml-2 group-hover:translate-x-1 transition-transform inline-block">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Technical Metadata -->
+          <div
+            class="flex flex-wrap justify-center gap-12 text-[10px] font-black uppercase tracking-[0.3em] text-aa-charcoal/30">
+            <div class="flex items-center gap-3"><span class="w-1.5 h-[1px] bg-aa-charcoal/30"></span> 256-BIT
+              ENCRYPTION</div>
+            <div class="flex items-center gap-3"><span class="w-1.5 h-[1px] bg-aa-charcoal/30"></span> HPLC DATABASE
+              SYNC</div>
+            <div class="flex items-center gap-3"><span class="w-1.5 h-[1px] bg-aa-charcoal/30"></span> GLOBAL COMPLIANCE
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Display Area (Target) -->
+        <div id="resultBox"
+          class="hidden animate-in fade-in slide-in-from-bottom-5 duration-500 mt-12 pt-12 border-t border-aa-light text-center">
+          <!-- Logic will inject content here -->
+        </div>
+
+        <!-- Subtle Decor Ambient -->
+        <div
+          class="absolute -right-40 -top-40 text-[40vw] font-black text-aa-charcoal/[0.02] select-none pointer-events-none italic font-serif">
+          AA</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ 3-STEP INSTRUCTION GUIDE ══════════════ -->
+  <section class="py-20 md:py-24 px-6 bg-[#fafafa] border-t border-aa-light">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20 reveal">
+        <span class="text-[10px] font-bold tracking-[0.4em] text-aa-silver uppercase mb-4 block">Instructional
+          Sequence</span>
+        <h2 class="text-2xl md:text-3xl font-black text-aa-charcoal tracking-tight font-serif italic">How to Conduct Authentication</h2>
+        <div class="w-12 h-1 bg-aa-charcoal mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-20">
+        <!-- Step 1 -->
+        <div class="reveal text-center" style="transition-delay: 0.1s">
+          <div class="text-[50px] font-black text-aa-charcoal/10 mb-8 font-serif leading-none italic">01.</div>
+          <h3 class="text-lg font-black text-aa-charcoal mb-4 uppercase tracking-tighter">Locate Serial Code</h3>
+          <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">Find the scratch-off holography marker
+            located on the lateral side of your pharmaceutical package.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal text-center" style="transition-delay: 0.2s">
+          <div class="text-[50px] font-black text-aa-charcoal/10 mb-8 font-serif leading-none italic">02.</div>
+          <h3 class="text-lg font-black text-aa-charcoal mb-4 uppercase tracking-tighter">Input identifier</h3>
+          <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">Enter the randomized 12-digit security
+            identifier into the secure terminal above for instant verification.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal text-center" style="transition-delay: 0.3s">
+          <div class="text-[50px] font-black text-aa-charcoal/10 mb-8 font-serif leading-none italic">03.</div>
+          <h3 class="text-lg font-black text-aa-charcoal mb-4 uppercase tracking-tighter">Get HPLC Status</h3>
+          <p class="text-aa-gray text-xs leading-relaxed font-semibold italic">Receive official confirmation of
+            high-pressure liquid chromatography purity and batch synthesis compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-32 px-6 bg-white overflow-hidden relative">
+    <div class="max-w-3xl mx-auto text-center reveal">
+      
+      <span class="text-[10px] font-bold tracking-[0.4em] text-aa-silver uppercase mb-6 block">Defense Architecture</span>
+      <h2 class="text-3xl md:text-5xl font-black text-aa-charcoal mb-12 md:mb-16 tracking-tighter leading-none italic font-serif">
+        Anti-Counterfeit <br />Mechanisms.
+      </h2>
+
+      <div class="space-y-16 text-left max-w-2xl mx-auto">
+        <!-- Feature 1 -->
+        <div class="flex flex-col md:flex-row gap-8 group">
+          <div class="shrink-0 w-14 h-14 bg-aa-pale rounded-2xl flex items-center justify-center transition-colors group-hover:bg-aa-charcoal group-hover:text-white shadow-sm">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.214 3m-2.757 3.633a15.947 15.947 0 01-3.303 3.076m0 0L3.315 17.515m.303 3.41L5 20m.176-5.176L6.75 12.25" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-xl font-black text-aa-charcoal mb-3 tracking-tight">OVD Holography</h4>
+            <p class="text-aa-gray text-sm font-semibold leading-relaxed">Laser-etched micro-markers that shift color at specific angles, ensuring product integrity cannot be duplicated.</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="flex flex-col md:flex-row gap-8 group">
+          <div class="shrink-0 w-14 h-14 bg-aa-pale rounded-2xl flex items-center justify-center transition-colors group-hover:bg-aa-charcoal group-hover:text-white shadow-sm">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-xl font-black text-aa-charcoal mb-3 tracking-tight">Molecular Tracking</h4>
+            <p class="text-aa-gray text-sm font-semibold leading-relaxed">Each batch is tracked via chemical fingerprinting and mass spectrometry to ensure total pharmaceutical legitimacy.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="bg-white py-20 px-6 border-t border-aa-light">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="font-bold text-2xl text-aa-charcoal font-serif mb-2 italic text-3xl">American <span
+            class="font-sans font-black tracking-[0.2em] text-sm text-aa-silver uppercase ml-1">Anabolics</span></div>
+        <p class="text-aa-silver text-[11px] font-bold tracking-[0.3em]">PERFORMANCE · POWER · PRECISION</p>
+      </div>
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-10 gap-y-6 text-[10px] font-bold uppercase tracking-widest text-aa-silver">
+        <a href="index.html" class="hover:text-aa-charcoal transition-colors">Home</a>
+        <a href="products.html" class="hover:text-aa-charcoal transition-colors">Products</a>
+        <a href="authenticity.html" class="text-aa-charcoal border-b border-aa-charcoal">Verification</a>
+        <a href="realfake.html" class="hover:text-aa-charcoal transition-colors">Authenticity</a>
+        <a href="about.html" class="hover:text-aa-charcoal transition-colors">About</a>
+        <a href="contact.html" class="hover:text-aa-charcoal transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Mobile Menu ───
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    // ─── MOCK VERIFICATION LOGIC (LIGHT THEME) ───
+    function mockVerify() {
+      const input = document.getElementById('serialInput');
+      const resBox = document.getElementById('resultBox');
+
+      if (input.value.trim().length < 4) {
+        alert('PLEASE ENTER A VALID SERIAL CODE.');
+        return;
+      }
+
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 border-4 border-aa-charcoal/10 border-t-aa-charcoal rounded-full animate-spin mb-6"></div>
+                <div class="text-[10px] font-black tracking-[0.5em] text-aa-charcoal/40 uppercase">Connecting to HPLCS DB...</div>
+            </div>
+        `;
+
+      setTimeout(() => {
+        resBox.innerHTML = `
+                <div class="bg-white rounded-[2.5rem] p-12 border-2 border-green-500/20 shadow-xl shadow-green-500/5">
+                    <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <h3 class="text-3xl font-serif italic font-black text-aa-charcoal mb-2 tracking-tighter">Authentication Success</h3>
+                    <p class="text-aa-silver text-[9px] font-black tracking-widest uppercase mb-6">STATUS: PHARMACEUTICAL GRADE / 99.8% PURITY</p>
+                    <div class="grid grid-cols-2 gap-4 text-left max-w-xs mx-auto border-t border-aa-light pt-6">
+                        <div>
+                            <div class="text-[8px] text-aa-silver uppercase font-black mb-1">Lot Identifer</div>
+                            <div class="text-[12px] font-black text-aa-charcoal italic tracking-tight uppercase">${input.value}</div>
+                        </div>
+                        <div>
+                            <div class="text-[8px] text-aa-silver uppercase font-black mb-1">Synthesis Node</div>
+                            <div class="text-[12px] font-black text-aa-charcoal italic tracking-tight">US-CENTRAL-09</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+      }, 2200);
+    }
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+
+</html>
